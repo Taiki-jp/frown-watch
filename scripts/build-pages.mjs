@@ -12,6 +12,9 @@ export const PAGES = [
   { lang: "en", path: "en/", file: "en/index.html", locale: "en_US" },
 ];
 
+// 日本語だけの読み物ページ。手で書いた HTML なので書き出さず、sitemap にだけ載せる
+export const ARTICLES = ["miken-shiwa/"];
+
 const root = new URL("../", import.meta.url);
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -68,19 +71,26 @@ function fixLinks(html, page) {
   return html;
 }
 
+// data-only="ja" を付けたリンクは日本語版だけに出す (<a> 専用)
+function dropOtherLang(html, page) {
+  if (page.lang === "ja") return html;
+  return html.replace(/\s*<a\b[^>]*\sdata-only="ja"[^>]*>[\s\S]*?<\/a>/g, "");
+}
+
 export function render(src, page) {
   const t = makeT(page.lang);
   let html = src
     .replace(/<html lang="\w+" data-page-lang="\w+">/, `<html lang="${page.lang}" data-page-lang="${page.lang}">`)
     .replace(/(<!--META-START[^>]*-->\n)[\s\S]*?(<!--META-END-->)/, (_, a, b) => `${a}${head(page, t)}\n${b}`);
-  html = applyStrings(html, t);
+  html = applyStrings(dropOtherLang(html, page), t);
   return fixLinks(html, page);
 }
 
 export function sitemap() {
   const alts = PAGES.map(p => `    <xhtml:link rel="alternate" hreflang="${p.lang}" href="${ORIGIN + p.path}"/>`).join("\n");
   const urls = PAGES.map(p => `  <url>\n    <loc>${ORIGIN + p.path}</loc>\n${alts}\n  </url>`).join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
+  const articles = ARTICLES.map(a => `\n  <url>\n    <loc>${ORIGIN + a}</loc>\n  </url>`).join("");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}${articles}\n</urlset>\n`;
 }
 
 export function build() {

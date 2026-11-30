@@ -79,6 +79,7 @@ Open http://localhost:8765/ in Chrome. The camera only works over https or on lo
 |---|---|
 | `index.html`, `top.js` | Top page (Japanese) and its CSS animation demo |
 | `en/index.html`, `sitemap.xml` | English top page and sitemap, written by `scripts/build-pages.mjs`. Don't edit by hand |
+| `miken-shiwa/index.html` | Article in Japanese about brow lines and facial habits. Written by hand, no scripts; it cites its sources at the bottom |
 | `docs/og-*.png` | Link preview images (Open Graph) |
 | `app.html`, `app.js` | The app itself: all detection and UI |
 | `i18n.js` | English and Japanese dictionaries and language switching |
@@ -95,7 +96,7 @@ Open http://localhost:8765/ in Chrome. The camera only works over https or on lo
 ```sh
 node test/logic.test.mjs
 node test/diag.test.mjs
-node test/pages.test.mjs   # fails if en/index.html or sitemap.xml is out of date
+node test/pages.test.mjs   # fails if en/index.html or sitemap.xml is out of date, or the article page has a broken link
 ```
 
 After editing `index.html` or the `meta.*` / top-page strings in `i18n.js`, run `node scripts/build-pages.mjs` and commit the output.
