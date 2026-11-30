@@ -30,10 +30,14 @@ for (const path of ARTICLES) {
   assert.doesNotMatch(html, /<script|\ssrc=|rel="stylesheet"/i);
   // 相対リンクと OGP 画像の先があること
   for (const [, ref] of html.matchAll(/\shref="([^"]+)"/g)) {
-    if (/^(https?:|#)/.test(ref)) continue;
-    let file = ref.split(/[?#]/)[0];
+    if (/^https?:/.test(ref)) continue;
+    const [target, hash] = ref.split("#");
+    let file = target.split("?")[0];
     if (file.endsWith("/")) file += "index.html";
-    assert.ok(existsSync(new URL(file, dir)), `broken link in ${path}: ${ref}`);
+    const url = new URL(file || "index.html", dir);
+    assert.ok(existsSync(url), `broken link in ${path}: ${ref}`);
+    // ページ内の飛び先 (出典の番号やトップの節) もあること
+    if (hash) assert.ok(readFileSync(url, "utf8").includes(`id="${hash}"`), `missing anchor in ${path}: ${ref}`);
   }
   const img = html.match(/<meta property="og:image" content="([^"]+)">/)[1];
   assert.ok(img.startsWith(ORIGIN) && existsSync(new URL(`../${img.slice(ORIGIN.length)}`, import.meta.url)));
