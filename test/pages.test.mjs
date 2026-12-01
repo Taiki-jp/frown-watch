@@ -42,4 +42,9 @@ for (const path of ARTICLES) {
   const img = html.match(/<meta property="og:image" content="([^"]+)">/)[1];
   assert.ok(img.startsWith(ORIGIN) && existsSync(new URL(`../${img.slice(ORIGIN.length)}`, import.meta.url)));
 }
+
+// Google Search Console の所有権確認ファイル。消すか中身を変えると確認が外れるので、そのまま残す
+const verification = "google350a8e2939299db2.html";
+assert.equal(readFileSync(new URL(`../${verification}`, import.meta.url), "utf8"), `google-site-verification: ${verification}`);
+assert.ok(!build().some(([file]) => file === verification), `${verification} must not be generated`);
 console.log("pages ok");
