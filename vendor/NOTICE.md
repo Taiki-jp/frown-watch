@@ -1,9 +1,9 @@
 # 同梱している第三者のファイル
 
-## @mediapipe/tasks-vision 1.2.3（Apache-2.0）
+## @mediapipe/tasks-vision 1.3.0（Apache-2.0）
 
-- 取得元: https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.2.3.tgz
-- npm registry の integrity: `sha512-sxJyfhbN+EamexhaaCmUlw7v8vWWMum7VDsORe6d4c8Dk/xlI4qiIgoSw9cE9hpvYhVRRVLIA8y605FbqWkNeQ==`
+- 取得元: https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.3.0.tgz
+- npm registry の integrity: `sha512-o6WLaHNBATRfbPJxK/gtsE8qpl4FWyyXNnDBERwRWymZ7Ep+/IcDdvj9hq0OYxotTgW1g8c2HCPRJwkFRVD1qA==`
 - ライセンス全文: vendor/mediapipe/LICENSE
 - 同梱したのは SIMD 版の wasm だけ。Chrome 116 以降は SIMD に対応している
 
@@ -14,9 +14,9 @@
 ## 各ファイルの SHA-256
 
 ```
-fb0c02c296f44ce0cc324ba16bd646d8773eb4a7847db4019cc4d0430db7a9b5  mediapipe/vision_bundle.mjs
-2aa5fd3fdd3d8208cd7587df0bb19fb6925c4ea16a76dd025aedc1f64d6a6309  mediapipe/wasm/vision_wasm_internal.js
-225bc06c0f51a9cf31fea0e9e0b0243e9e01fb5ef332cc1a7fa6656dbdfdaabf  mediapipe/wasm/vision_wasm_internal.wasm
+3fafd86d571630b39ca04db9b4c86e78b08cee5aade8896f67e6adc806c058f6  mediapipe/vision_bundle.mjs
+63ccda62678e13d5070d638e067406717c299a6e72936979d7c6efc4ae9c272d  mediapipe/wasm/vision_wasm_internal.js
+c17c385bfc0000852dacf350f92c19a0e4bc353c2e17d96a866259bc9f68fe8e  mediapipe/wasm/vision_wasm_internal.wasm
 64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff  models/face_landmarker.task
 ```
 
