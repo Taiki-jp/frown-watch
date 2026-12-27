@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://frown-watch.goatcounter.com/count; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <!--META-START: scripts/build-pages.mjs が書き換える-->
 <title>Frown Watch｜眉間のしわの癖にその場で気づく無料 Web アプリ</title>
 <meta name="description" content="動画を見ている間、内カメラで表情を見守り、眉間に力が入ったままになると最前面の小窓が赤くなって知らせる無料の Web アプリ。インストール不要で、映像は PC の外に一切出ません。">
@@ -173,7 +173,8 @@ h2{font-size:22px;margin:0 0 18px}
         <ul class="bullets">
           <li data-i18n="privacy.b1">内カメラの動画はこの PC の中だけで処理し、一切外部公開されません</li>
           <li data-i18n="privacy.b2">保存するのは、癖が出た回数と秒数、見守った時間、無表情の基準値だけです。ブラウザの中にだけ残ります</li>
-          <li data-i18n="privacy.b3">判定に使うライブラリとモデルはページと一緒に配布しています。外部のサーバーからは何も読み込みません</li>
+          <li data-i18n="privacy.b3top">判定に使うライブラリとモデルはページと一緒に配布しています。カメラを使う画面は、外部のサーバーと通信しません</li>
+          <li data-i18n-html="privacy.b4top">宣伝のリンクからこのトップページに来たときは、どのリンクから来たかを、アクセス集計の <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> に送ります。ブラウザの種類やおおまかな地域も集計されます。映像や記録は送りません</li>
         </ul>
       </div>
     </div>

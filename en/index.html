@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://frown-watch.goatcounter.com/count; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <!--META-START: scripts/build-pages.mjs が書き換える-->
 <title>Frown Watch – Catch yourself frowning at the screen (free, on-device)</title>
 <meta name="description" content="A free web app that watches your brow through the front camera while you watch videos. When the tension lasts, an always-on-top mini window turns red. No install, and your video never leaves your computer.">
@@ -173,7 +173,8 @@ h2{font-size:22px;margin:0 0 18px}
         <ul class="bullets">
           <li data-i18n="privacy.b1">Front-camera video is processed only on this computer and is never shared</li>
           <li data-i18n="privacy.b2">Only counts, seconds, watch time and your neutral baseline are saved, and only inside this browser</li>
-          <li data-i18n="privacy.b3">The detection library and model ship with the page. Nothing is loaded from outside servers</li>
+          <li data-i18n="privacy.b3top">The detection library and model ship with the page. The screen that uses your camera never talks to outside servers</li>
+          <li data-i18n-html="privacy.b4top">If you reach this top page from one of our promotional links, which link you came from is sent to <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>, a visit counter. Your browser type and approximate region are counted too. Video and records are never sent</li>
         </ul>
       </div>
     </div>

@@ -13,7 +13,7 @@ The app is available in English and Japanese ([日本語](https://taiki-jp.githu
 
 - **Alerts in the moment** — Brow, forehead, eyes, mouth corners and open mouth. When tension lasts 2 seconds or more, the border of the always-on-top mini window flashes red. You can add a sound or a notification too, spaced out so they don't fire too often
 - **See how your habits change** — Today's count, count per hour, and a 14-day trend. Once enough data builds up, a one-line comparison with last week appears
-- **Your video is never shared** — The library and model ship with the page, and nothing is sent to any outside server. How to verify this is documented below
+- **Your video is never shared** — The library and model ship with the page, and the app sends nothing to any outside server. How to verify this is documented below
 
 ## How to use
 
@@ -37,13 +37,14 @@ The app is available in English and Japanese ([日本語](https://taiki-jp.githu
 
 - Front-camera video is processed only on your computer and is never shared
 - The only things stored are habit counts and durations, time spent watching, and your neutral baseline. They stay in the browser's localStorage
-- The detection library and model ship with the page. Nothing is loaded from outside servers
+- The detection library and model ship with the page. The app (`app.html`) loads nothing from outside servers
+- When you reach the top page from a promotional link (one with `utm_source` or `utm_campaign`), which link you came from is sent once to [GoatCounter](https://www.goatcounter.com/), a visit counter. It also counts your browser type and approximate region. Video and records are never sent
 
 ### How to verify your video isn't shared
 
 1. Start watching with the Network tab of DevTools open. No requests happen after the initial load
 2. Turn off Wi-Fi after you start watching. The app keeps working
-3. The page's CSP (Content-Security-Policy) makes the browser itself block connections to anything but the page's own origin. See the meta tag at the top of `app.html` and `index.html`
+3. The page's CSP (Content-Security-Policy) makes the browser itself block connections to anything but the page's own origin. The top page has one exception, the GoatCounter address above. See the meta tag at the top of `app.html` and `index.html`
 4. There is no build step; the files in this repository are served as-is, so you can compare the deployed files with the repository
 
 ## Settings
@@ -83,6 +84,7 @@ Open http://localhost:8765/ in Chrome. The camera only works over https or on lo
 | `docs/og-*.png` | Link preview images (Open Graph) |
 | `app.html`, `app.js` | The app itself: all detection and UI |
 | `i18n.js` | English and Japanese dictionaries and language switching |
+| `campaign.js` | Counts visits from promotional links on the top page. Not used by the app |
 | `frame-guard.js` | Stops the page when another site embeds it in an iframe (clickjacking guard) |
 | `vendor/mediapipe/` | MediaPipe Tasks Vision (Apache-2.0); the version is in `vendor/NOTICE.md` |
 | `vendor/models/face_landmarker.task` | Face landmark and blendshape model (Apache-2.0) |
@@ -96,10 +98,19 @@ Open http://localhost:8765/ in Chrome. The camera only works over https or on lo
 ```sh
 node test/logic.test.mjs
 node test/diag.test.mjs
+node test/campaign.test.mjs
 node test/pages.test.mjs   # fails if en/index.html or sitemap.xml is out of date, or the article page has a broken link
 ```
 
 After editing `index.html` or the `meta.*` / top-page strings in `i18n.js`, run `node scripts/build-pages.mjs` and commit the output.
+
+### Counting visits from promotional links
+
+Only the top pages count, and only when the URL has `utm_source` or `utm_campaign`. Localhost is never counted.
+
+- Link videos to the top page, with a name per video: `https://taiki-jp.github.io/frown-watch/?utm_source=youtube&utm_campaign=yt-short01`. `utm_medium` and other parameters are dropped
+- Read the numbers at https://frown-watch.goatcounter.com (sign-in required). "Campaigns" shows visits per `utm_campaign`, and "Top referrers" shows `utm_source`
+- Ad blockers may block the counter, so treat the numbers as a lower bound
 
 ### Updating MediaPipe
 
