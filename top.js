@@ -2,6 +2,7 @@
 // ここではセットアップ済みならボタンの文言を変え、選んだ言語をアプリ側 (app.html) に引き継ぐ
 import "./frame-guard.js";
 import { LANGS, setLang, makeT } from "./i18n.js";
+import { campaignParams, countVisit } from "./campaign.js";
 const VERSION = "0.3.0";
 const page = document.documentElement.dataset.pageLang;
 
@@ -9,8 +10,12 @@ const page = document.documentElement.dataset.pageLang;
 const q = new URLSearchParams(location.search).get("lang");
 const target = q && LANGS.includes(q) && q !== page ? document.querySelector(`#lang a[data-lang="${q}"]`) : null;
 if (target) {
-  location.replace(target.href + location.hash);
+  // 移った先で流入元を数えられるように引き継ぐ
+  const url = new URL(target.href);
+  url.search = campaignParams(location.search);
+  location.replace(url.href + location.hash);
 } else {
+  countVisit();
   const t = makeT(page); setLang(page);
   let onboarded = false;
   try { onboarded = !!JSON.parse(localStorage.getItem("fw.settings") || "null")?.onboarded; } catch {}
