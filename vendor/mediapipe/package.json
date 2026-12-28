@@ -1,6 +1,6 @@
 {
   "name": "@mediapipe/tasks-vision",
-  "version": "1.2.3",
+  "version": "1.5.0",
   "description": "MediaPipe Vision Tasks. See the privacy notice at https://goo.gle/mediapipe-privacy.",
   "main": "vision_bundle.cjs",
   "browser": "vision_bundle.mjs",
@@ -16,7 +16,8 @@
     "./vision_wasm_internal.js": "./wasm/vision_wasm_internal.js",
     "./vision_wasm_internal.wasm": "./wasm/vision_wasm_internal.wasm",
     "./vision_wasm_module_internal.js": "./wasm/vision_wasm_module_internal.js",
-    "./vision_wasm_module_internal.wasm": "./wasm/vision_wasm_module_internal.wasm"
+    "./vision_wasm_module_internal.wasm": "./wasm/vision_wasm_module_internal.wasm",
+    "./wasm/*": "./wasm/*"
   },
   "author": "mediapipe@google.com",
   "license": "Apache-2.0",
